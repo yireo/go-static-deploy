@@ -110,11 +110,27 @@ Main options:
 | `--no-javascript`, `--no-css`, `--no-less`, `--no-js-bundle` | Skip parts of the deployment |
 | `--strict-less` | Fail the deployment when a LESS file cannot be compiled. By default, like `bin/magento`, these errors are reported (`⚠`) without changing the exit code |
 | `--no-translations`, `--no-sri` | Skip `js-translation.json` or `sri-hashes.json` |
+| `--add-brotli-files` | Add `.br` companions for deployed assets using maximum Brotli compression (quality 11) |
 | `--with-db` | Also read `dev/*` configuration and the `translation` table from the database (PDO, no Magento bootstrap) |
 | `--symlink` | `file`, `locale` or `locale-contained` (see below) |
 | `--luma-dispatch` | Hand non-Hyvä themes over to `bin/magento setup:static-content:deploy`, like the elgentos tool does |
 | `--php` | PHP binary (default: `php`) |
 | `-v, --verbose` | Per-package progress, theme type (Hyvä/Luma) and warnings |
+
+### Brotli files
+
+Use `--add-brotli-files` to keep each deployed asset and also generate a Brotli-compressed
+companion: `foobar.js` gets `foobar.js.br`. All file types are included, even when compression
+does not reduce their size. Existing `.br` files are not compressed again.
+
+Compression runs after generated assets and SRI metadata are finalized, including themes
+deployed with `--luma-dispatch`, using up to `--jobs` workers. File symlinks get real `.br`
+companions in the deployment directory; linked locales share the base locale's companions.
+Only selected packages and their area-level SRI files are processed; `deployed_version.txt`
+and preprocessed PHTML templates are not assets. Version-only refreshes skip compression.
+
+The encoder is built into the binary. Quality 11 can significantly increase deployment time.
+Configure your web server to serve these precompressed files to clients accepting Brotli.
 
 ### Symlink modes
 

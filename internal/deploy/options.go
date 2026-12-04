@@ -27,6 +27,7 @@ type Options struct {
 	NoJsBundle     bool
 	NoTranslations bool
 	NoSRI          bool
+	AddBrotliFiles bool
 	NoClean        bool
 	SymlinkMode    string
 	Verbose        bool

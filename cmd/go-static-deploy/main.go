@@ -56,6 +56,7 @@ func run() int {
 	flag.BoolVar(&noHTMLMinify, "no-html-minify", false, "Do not minify PHTML templates (same as --html-minify=off)")
 	flag.BoolVar(&opts.NoTranslations, "no-translations", false, "Do not generate js-translation.json")
 	flag.BoolVar(&opts.NoSRI, "no-sri", false, "Do not generate sri-hashes.json")
+	flag.BoolVar(&opts.AddBrotliFiles, "add-brotli-files", false, "Generate .br companions for deployed assets using maximum Brotli compression")
 	flag.BoolVarP(&opts.Verbose, "verbose", "v", false, "Verbose output")
 	flag.StringVar(&phpBinary, "php", "php", "Path to the PHP binary")
 	flag.BoolVar(&withDB, "with-db", false, "Also read dev/* configuration and translations from the database")
@@ -245,7 +246,13 @@ func run() int {
 		exitCode = 1
 	}
 
-	// Only publish the new version once all assets are in place
+	// Compress finalized output, including assets written by bin/magento.
+	if err := d.AddBrotliFiles(groups); err != nil {
+		fmt.Fprintf(os.Stderr, "Error generating Brotli files: %v\n", err)
+		exitCode = 1
+	}
+
+	// Only publish the new version once all assets and their companions are in place
 	if exitCode == 0 {
 		if err := d.WriteVersion(contentVersion); err != nil {
 			fmt.Fprintf(os.Stderr, "Error writing deployed_version.txt: %v\n", err)

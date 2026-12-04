@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- `--add-brotli-files` generates `.br` companions for deployed assets at maximum Brotli quality (11),
+  including generated assets, symlink modes and themes deployed with `--luma-dispatch`.
+
 ### Fixed
 - `pub/static/deployed_version.txt` is now written atomically and only after a successful deploy, so a failed
   deploy no longer publishes a new content version pointing at incomplete assets.
