@@ -142,6 +142,13 @@ func (m *lessMaterializer) process(a asset, content string, related bool) error 
 			continue
 		}
 		src := m.p.Resolve(relAsset.Module, relAsset.FilePath)
+		// Module stylesheets (for example Hyva_Email) can import shared theme and
+		// library partials by relative path. Keep the module-local materialized
+		// path so LESS can find the import without rewriting it.
+		if src == "" && relAsset.Module != "" && !strings.Contains(rel.fileID, "::") &&
+			filepath.IsLocal(filepath.FromSlash(relAsset.FilePath)) {
+			src = m.p.Resolve("", relAsset.FilePath)
+		}
 		if src == "" {
 			m.files[relTarget] = nil
 			m.warn("unable to resolve LESS import %q in %s", rel.fileID, rel.asset.Path(m.p.Path()))

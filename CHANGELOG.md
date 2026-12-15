@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+
+### Fixed
+- Module LESS files such as Hyvä email styles now resolve relative imports from the active theme and Magento's
+  shared library when no module-specific partial exists.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added
@@ -40,6 +46,7 @@ First release: a fast replacement for `bin/magento setup:static-content:deploy` 
 ### Fixed
 - `requirejs-min-resolver.js` is included in the SRI hashes for Magento 2.4.9 and Mage-OS 3+.
 
-[Unreleased]: https://github.com/yireo/go-static-deploy/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/yireo/go-static-deploy/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/yireo/go-static-deploy/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/yireo/go-static-deploy/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/yireo/go-static-deploy/releases/tag/v0.1.0
